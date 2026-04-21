@@ -1,23 +1,20 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 
 console.log('[DEBUG] GeneratePage rendered');
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import api from '../lib/api';
 
 export default function GeneratePage() {
-  const navigate = useNavigate();
   const [issueKey, setIssueKey] = useState('');
   const [preflight, setPreflight] = useState<any | null>(null);
   const [genResult, setGenResult] = useState<any | null>(null);
   const [analyzing, setAnalyzing] = useState(false);
   const [generating, setGenerating] = useState(false);
-  const [showExistingModal, setShowExistingModal] = useState(false);
 
   // Clear preflight, results, and modal when issue key changes
   useEffect(() => {
     setPreflight(null);
     setGenResult(null);
-    setShowExistingModal(false);
   }, [issueKey]);
 
   async function analyze() {

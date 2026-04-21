@@ -29,8 +29,6 @@ export default function ViewPage() {
   const user = useAuthStore((s) => s.user);
 
   //Publish state
-  const [publishedAt, setPublishedAt] = useState<string | null>(null);
-  const [publishedBy, setPublishedBy] = useState<string | null>(null);
   const [publishing, setPublishing] = useState<boolean>(false);
 
   // Delete state
@@ -60,8 +58,6 @@ export default function ViewPage() {
         setIssueKey(viewData.issueKey || '');
         setProjectKey(viewData.projectKey || null);
         setPublished(viewData.published || false);
-        setPublishedAt(viewData.publishedAt);
-        setPublishedBy(viewData.publishedBy);
         setCurrentVersion(viewData.currentVersion || 1);
         setLastUpdatedBy(viewData.lastUpdatedBy || '');
         setUpdatedAt(viewData.updatedAt || '');
@@ -118,8 +114,6 @@ export default function ViewPage() {
 
       // Update publish state with response data
       setPublished(res.data.data.published);
-      setPublishedAt(res.data.data.publishedAt);
-      setPublishedBy(res.data.data.publishedBy);
     } catch (err: any) {
       console.error('Failed to publish/unpublish:', err);
       setError(err?.response?.data?.error || 'Failed to update publish status');
